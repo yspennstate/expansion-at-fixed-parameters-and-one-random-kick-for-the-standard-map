@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\reftypethm{Theorem}\def\reftypelem{Lemma}\def\reftypeprop{Proposition}
+  \def\reftypesec{Section}\def\reftypeeq{Equation}\def\reftypecor{Corollary}
+  \def\labeltype#1:#2\relax{\csname reftype#1\endcsname}
+  \DeclareRobustCommand{\cref}[1]{\labeltype#1\relax~\ref{#1}}%
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Expansion at fixed parameters and one random kick for the standard map}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate the derivative of the Chirikov standard map for each sufficiently large parameter $k$. At a fixed positive distance from $\pi\mathbb Z$, the logarithm of the derivative norm divided by $n\log k$ tends to one in area probability for $n=o(k^4/\log k)$. More generally, with $Q=\max\{1,k\min(1,\operatorname{dist}(k,\pi\mathbb Z))\}$, a determinant and inverse estimate fails on area at most $C n\log(2Q)/(k^2 Q^2)$. At fixed positive separation, a single independent uniform kick of amplitude $\exp(-c'k^4)$ followed by $\lfloor c k^4/\log k\rfloor$ deterministic steps in each cycle gives almost sure lower growth rate at least $(\log k)/2$ for each fixed initial point and direction. Positivity of the unperturbed metric entropy remains open.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37D25, 37H15, 37J40, 47B36.
+
+\noindent\textit{Keywords.} standard map, finite-time Lyapunov exponents, random perturbations, Jacobi matrices.
+
+\section{Introduction}
+The Chirikov standard map sends $(x,y)$ to $(x+y+k\sin x,y+k\sin x)$ modulo $2\pi$. Sinai's conjecture asks for positive metric entropy with respect to area at large parameters. The derivative can expand by a factor of order $k$ in one step. A few visits near the critical angles can cancel much of this expansion. For background on the map see \cite{Chirikov,CS}.
+
+Theorems 1 and 2 and Proposition 8 of the author's earlier paper~\cite{D05} give a time scale $k^{7/2}$ at fixed positive distance from $\pi\mathbb Z$, a scale $k^4/\log k$ after parameter averaging on trimmed intervals, and a comparison using four independent kicks per cycle. At a fixed parameter the second angle outside a close pair of critical visits can vary too slowly for a separate estimate of the loss at that pair. We test the product of the two least singular values across each intervening run. Estimating the same event in two sets of angle coordinates gives the fourth-power scale up to a logarithm at every separated parameter. We also track the change of scale as $k$ approaches $\pi\mathbb Z$.
+
+Duarte~\cite{Duarte} showed that for a residual set of large parameters the map has elliptic islands, so uniform hyperbolicity fails, and Gorodetski~\cite{Gorodetski} proved that for topologically generic large parameters the set of orbits with nonzero Lyapunov exponents has full Hausdorff dimension.
+For the random problem, Blumenthal, Xue and Young~\cite{BXY} established positive Lyapunov exponents, close to $\log k$, under small random perturbations, and Blumenthal, Xue and Yang~\cite{BXYang} extended this to coupled standard maps; Berger and Carrasco~\cite{BC} proved that coupling the standard map with a fast hyperbolic system gives a robustly nonuniformly hyperbolic system. Here a single kick has to control the direction entering a long deterministic stretch. We obtain a difference estimate for an entry of an inverse tridiagonal matrix from determinant estimates at geometrically spaced lengths. This permits averaging over one scalar variable even when the set on which the estimates hold is disconnected. For general background on tridiagonal operators see \cite{Teschl}.
+
+\subsection{Statements}
+
+In coordinates $(x,z)=(x,x-y)$, with $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and normalized area $\mu$ on $\mathbb T^2$, write
+\begin{align*}
+ T(x,z)&=(F(x)-z,x), & F(x)&=2x+k\sin x,\\
+ A(x)&=DT(x,z)=\begin{pmatrix}a(x)&-1\\1&0\end{pmatrix}, & a(x)&=2+k\cos x .
+\end{align*}
+Use natural logarithms, Euclidean norms and $M=k+4$, so that both $A$ and $A^{-1}$ have norm at most $M$. Let $(x_i,x_{i-1})=T^i(x_0,x_{-1})$. The change of coordinates and $T$ preserve area. The fixed linear change alters the log derivative norm by at most an absolute constant at any time. Define $L_n=\int\log\|DT^n\|\,d\mu$.
+Write $J_n$ for the tridiagonal matrix with diagonal $a_i=a(x_i)$, $0\le i<n$, and adjacent diagonals $-1$.
+Expansion of successive leading minors gives
+$\det J_n=(DT^n)_{11}$, since both sequences obey $b_{i+1}=a_i b_i-b_{i-1}$ with $b_{-1}=0,b_0=1$. The empty determinant is one.
+
+For $k$ sufficiently large set
+\begin{equation}\label{eq:scale}
+ Q=\max\{1,k\min(1,\operatorname{dist}(k,\pi\mathbb Z))\},\qquad
+ f_k=\frac{\log(2Q)}{k^2 Q^2}.
+\end{equation}
+All constants $C,c$ below are absolute and may change between occurrences.
+
+\begin{theorem}\label{thm:fixed}
+For every $n\ge1$ there is a nonnegative $R_n$ with $\int R_n\,d\mu\le Cn(\log k)/k$ such that outside a set of area at most $C n f_k$,
+\begin{equation}\label{eq:exp}
+ \log|\det J_n|\ge\sum_{i=0}^{n-1}\log |a_i|-R_n,\qquad
+ \|J_n^{-1}\|\le Ck^3.
+\end{equation}
+In particular
+$L_n/n\ge\log(k/2)-C(k^{-1}+n f_k)\log k$.
+As $k\to\infty$ with $n=o(1/f_k)$ the ratio $\log\|DT^n\|/(n\log k)$ tends to one in area probability.
+\end{theorem}
+
+In one cycle replace $F$ by $F+\omega$ for one step, with $\omega$ uniform on $[-\epsilon,\epsilon]$, $0<\epsilon\le1$, and then take $n$ deterministic steps. Use independent kicks in successive cycles and let $\Phi_j$ denote the first $j$ steps.
+
+\begin{theorem}\label{thm:kick}
+For $2\le n\le k^6$, each fixed initial point $z$ and each fixed unit vector $v$, almost surely
+\begin{align}
+ \liminf_{j\to\infty}\frac{\log\|D\Phi_j(z)v\|}{j}
+ &\ge \log(k/2)-C(k^{-1/20}+n f_k)\log k
+ -\frac{\log(1/\epsilon)+C\log k}{n+1},\label{eq:lower}\\
+ \limsup_{j\to\infty}\frac{\log\|D\Phi_j(z)\|}{j}
+ &\le\frac{L_n+\log M}{n+1}.\notag
+\end{align}
+For some $c,c'>0$, taking $n=\lfloor c/f_k\rfloor$ and $\epsilon=\exp(-c'(\log k)/f_k)$ gives lower limit at least $(\log k)/2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:scales}
+When $\operatorname{dist}(k,\pi\mathbb Z)\ge\delta>0$, one can take $n=\lfloor c_\delta k^4/\log k\rfloor$ and $\epsilon=\exp(-c'_\delta k^4)$ for the lower rate $(\log k)/2$. If $\operatorname{dist}(k,\pi\mathbb Z)\ge k^{-\alpha}$ for fixed $0<\alpha<1$, the deterministic convergence holds for $n=o(k^{4-2\alpha}/\log k)$. For uniform parameter on any $[K,K+\pi]$ the mean of $f_k$ is $O(K^{-3})$ as $K\to\infty$.
+\end{corollary}
+\begin{proof}
+In the first case $Q\ge c_\delta k$, so $f_k\le C_\delta k^{-4}\log k$. Take $c_\delta$ sufficiently small in \cref{eq:lower} and then $c'_\delta$ sufficiently small in comparison. In the second case $Q\ge k^{1-\alpha}$ and the conclusion follows from \cref{thm:fixed}. For the last assertion $s=\operatorname{dist}(k,\pi\mathbb Z)$ has density $2/\pi$ on $[0,\pi/2]$. We have $f_k\le C K^{-2}\log(2+Ks)/(1+Ks)^2$. Substitute $t=Ks$ and use integrability of $\log(2+t)/(1+t)^2$ on the positive half-line.
+\end{proof}
+
+\section{A test for expansion}
+
+Every consecutive pair of angles has uniform product law by area preservation, including in reverse order. The recurrence $x_{i+1}+x_{i-1}=F(x_i)$ is reversible. Thus all estimates below also apply with left and right interchanged. The law of $a(x)$ for uniform $x$ has density at most $C/k$ on $[-k/2,k/2]$ by the two cosine branches.
+
+Fix a large absolute constant $D\ge1000$. A site is \emph{weak} if $|a_i|<D$ and good otherwise. A weak angle belongs to one of two arcs of radius $O(D/k)$ about $\pi/2,3\pi/2$, called critical angles. We first work with $Q$ above a sufficiently large absolute threshold, chosen after all fixed constants below. There are small constants $\beta,\eta>0$ with the following properties.
+\begin{enumerate}
+\item If a weak site has a neighbour with $|a|\le2\beta Q$, the opposite neighbour has $|a|\ge4\beta Q$.
+\item If a weak site is followed by a site with $|a|\le\eta\sqrt Q$, the next site has $|a|\ge4\beta Q$.
+\end{enumerate}
+Indeed at distance $s$ from a critical angle $\xi$,
+$F(x)=2\xi+k\sin\xi+O(s+ks^2)$ in a lift. The main term has distance at least $Q/k$ from $\pi\mathbb Z$, which contains every sum of critical angles. Apply the expansion at the weak site in the first case, and at the following site in the second case. The errors, including the displacement of the known neighbour from a critical angle, are respectively $O((\beta Q+D^2)/k)$ and $O((\eta^2 Q+\eta\sqrt Q+D)/k)$. Taking $\beta,\eta$ small and then the lower threshold on $Q$ large gives distance at least $Q/(2k)$ from the critical angles for the unknown neighbour. Since $|\cos x|$ is bounded below by $2/\pi$ times this angular distance, reducing $\beta$ if necessary proves the assertions.
+
+In the finite string pair adjacent weak sites. Also pair weak sites separated by a single good site with $|a|\le\beta Q$. Call these adjacent pairs and bridge pairs respectively. In a bridge the middle value has modulus at least $\eta\sqrt Q$. Every exterior neighbour of either type of pair is strong, meaning $|a|\ge4\beta Q$, so no pairs overlap. All other weak sites are singletons. Call pairs and singletons groups.
+
+Eliminate the good sites by a Schur complement. On each run of good sites, successive elimination from one end has pivots $a_i-r$, where $r$ is the reciprocal of the preceding pivot, initially zero. Each new reciprocal is bounded in modulus by $(|a_i|-1)^{-1}$. The last reciprocal is the endpoint diagonal of the inverse at the other end. Its entry joining the two ends has modulus equal to the reciprocal absolute determinant by cofactors, thus at most
+\[
+ t=\prod_{i\ \mathrm{in\ run}} (|a_i|-1)^{-1}.
+\]
+These statements include runs of length one. The log absolute determinant of the run is at least
+$\sum\log|a_i|-C\sum |a_i|^{-2}$, since each pivot after the first loses at most $C/(|a_i a_{i-1}|)$ in elimination from the left.
+
+For each side exterior to a group use a continuous auxiliary subtraction. On a right side, starting from $R_n^*=0$ at the boundary, compute on the whole remaining string
+\[
+ R_i^*=g(a_i-R_{i+1}^*),\qquad
+ g(z)=z/\max\{(D-1)^2,z^2\}.
+\]
+Use the value at the first exterior site, zero if absent. Reverse for the left side. All moduli are at most $1/(D-1)$. On good sites the step is the true reciprocal step and its Lipschitz constant in the input is at most $(|a_i|-1)^{-2}$. Compared with the exact subtraction from a good run, the discrepancy is zero for runs to the boundary and at most $t^2$ between groups.
+
+For a side starting with angle $x$ preceded by angle $z$ in the direction of computation away from the group, its value satisfies
+\begin{equation}\label{eq:clip}
+ |dR^*|\le 10 k D^{-2}(|dx|+|dz|).
+\end{equation}
+Indeed for $s=\max(D,|a(x)|)$ the local Lipschitz bound for $g$ at the argument in the recursion is at most $4/s^2$. The bound follows by induction from
+$|da|\le k|dx|$ and $|d(F(x)-z)|\le s|dx|+|dz|$. These local bounds integrate along paths by Lipschitz continuity, including across changes of branch of $g$.
+
+For a singleton the auxiliary block is the scalar $P=a_i-r_--r_+$ with exterior subtractions $r_-,r_+$. For a pair with endpoint values $u,v$ use
+\begin{equation}\label{eq:pair}
+ H=\begin{pmatrix}u-r_--b_0&-b_*\\-b_*&v-r_+-b_0\end{pmatrix},
+\end{equation}
+where $(b_0,b_*)=(0,1)$ for adjacent sites and $b_0=b_*=1/a(q)$ for middle angle $q$ in a bridge. These internal entries are exact. Let $\sigma$ denote the least singular value of a group block. All are at most $D+4$.
+
+Fix large $L$ and then $A_0$ sufficiently large depending on $L,\beta$. Use the following tests.
+\begin{enumerate}
+\item Require $\sigma\ge (kQ^2)^{-1}$ on singletons and $\sigma\ge A_0 Q^{-2}$ on pairs.
+\item For every good run between successive groups with minima $\sigma,\sigma'$, require
+\begin{equation}\label{eq:product}
+ \sigma\sigma'\ge L^2t^2 .
+\end{equation}
+\end{enumerate}
+If two pairs face each other across at least two good sites, the product test holds automatically after the minimum tests since the two distinct end sites are strong.
+
+When all tests pass, write $S$ for the Schur complement and $H_0$ for the block diagonal of the auxiliary groups. Conjugating by multiplication on both sides by $|H_0|^{-1/2}$, where $|H_0|=(H_0^2)^{1/2}$, turns $H_0$ into a symmetric orthogonal matrix. Each off-diagonal error block then has norm at most $t/\sqrt{\sigma\sigma'}\le1/L$ and the diagonal error per incident run at most $t^2/\sigma\le(D+4)/L^2$. Each group has at most two neighbours. By symmetry and $2ab\le a^2+b^2$ the maximum row sum of block norms bounds the error norm. Choose $L$ so this is below $1/2$. The normalized $S$ has singular values at least $1/2$. Since $Q\le k$, every group minimum is at least $k^{-3}$. For $N$ weak sites this gives
+$|\det S|\ge2^{-N}k^{-3N}$ and $\|S^{-1}\|\le 2k^3$.
+The good block has inverse norm at most $(D-2)^{-1}$ by diagonal dominance in operator norm, and the coupling has norm at most two. Thus each triangular factor undoing the elimination has norm at most $1+2/(D-2)$, giving the inverse estimate in \cref{eq:exp}. Empty blocks are omitted. Combining the determinant bounds gives the first estimate there with
+\[
+ R_n=C\left(N\log k+\sum_{|a_i|\ge D}|a_i|^{-2}\right).
+\]
+This has the required mean by the density bound. We ignore the null sets $a_i=0$.
+
+\section{Coordinates for counting failures}
+
+All probability costs below are per starting position, summed over lengths when appropriate. Both orientations and the choices of the two weak arcs at each specified weak site cost bounded factors.
+
+\subsection{Endpoints of a good run}
+
+Suppose a run of $m\ge1$ good sites joins weak angles $x,y$ with $u=a(x),w=a(y)$. Choose shells $s_i\le|a|<2s_i$ on its sites, where $s_i=D2^{j_i}$, $j_i\ge0$. Split each into a bounded number of intervals where $a,F$ are monotone, in fixed representatives. Fix the interval and integer in the lifted recurrence at each site. Each interval has length $O(s_i/k)$ by the density bound for small shells and the circumference for large ones. The variation of $F$ on it is $O(s_i^2/k)$, so there are at most
+\begin{equation}\label{eq:choices}
+ C_0(1+s_i^2/k)
+\end{equation}
+choices including the lift, with absolute $C_0$.
+
+For fixed data, differences between two strings satisfy
+$s_i|\Delta x_i|\le |\Delta x_{i-1}|+|\Delta x_{i+1}|$ on the run, numbering from $x_0=x$ to $x_{m+1}=y$. Thus the maximum difference is at the boundary, and interior differences are at most $2/D$ times that maximum. This gives uniqueness and difference estimates even on disconnected domains. Write
+\[
+ T_m=\prod_{i=1}^m(s_i-1)^{-1}\ge t .
+\]
+On each such branch the measure element is at most $C k^{-2}T_m\,du\,dw$. Indeed at fixed $x$ the derivative of $y$ with respect to the first interior angle is the determinant of the good run by the recurrence, with inverse modulus at most $T_m$. Local inversion, uniqueness and the two weak changes of variable give the assertion. Interval boundaries of the original angles are null.
+
+A singleton pivot at either endpoint differs from its own variable by a function of Lipschitz constant below $1/4$ in the maximum norm of $(u,w)$. The endpoint angles vary at most $2/k$ times the maximum variable change, and the outside angles, obtained by $F$ at a weak endpoint minus the first inside angle, at most $(2D+2)/k$ times this change. Apply \cref{eq:clip} on both sides. In particular, for two singletons the inverse of $(u,w)\mapsto(P,P')$ on its image is Lipschitz with bounded constant, so increases area by at most a bounded factor by square coverings.
+
+The minimum test for a singleton costs $O(k^{-2}Q^{-2})$ per site. Fix a neighbouring angle even if it lies outside the string. The central angle is uniform and the same calculation with one neighbour fixed bounds the derivative error of the pivot in its own variable by $1/4$. The bad length in that variable is $O((kQ^2)^{-1})$.
+For the product test between two singletons the cost on a branch is at most
+\[
+ C k^{-2}T_m^3(1+|\log T_m|).
+\]
+Indeed $|PP'|<L^2 T_m^2$ in a bounded square has area $O(T_m^2(1+|\log T_m|))$ by integrating in one coordinate.
+
+With weights $(s-1)^{-j}$ times \cref{eq:choices}, the sum over dyadic $s$ up to $k+2$ is bounded by an absolute $C_*$ for $j=1$, and below $1/2$ for $j=2,3$ by choosing $D$ sufficiently large and then $k$ large. This follows by summing $C(s^{-j}+s^{2-j}/k)$. For $j=2$ restriction to $s\ge c\sqrt Q$ gives $O_c(1/Q+(\log k)/k)=O_c((\log Q)/Q)$, since $k\ge Q$ and we are treating large $Q$.
+
+For $m=1$ between singletons the site has $|a|>\beta Q$ by construction. For $m\ge2$, either both end shells are at least $\eta\sqrt Q/2$, or a smaller end shell forces its next interior neighbour to be strong. Hence
+\[
+ T_m\le (C/Q)(D-1)^{-\max(m-2,0)} .
+\]
+The function $t^2(1+|\log t|)$ is increasing for $0<t<1$. Bounding two powers of $T_m$ with the logarithm by this observation and summing the remaining power at cost $C_*^m$, we obtain total singleton product cost $O(f_k)$, taking $C_* /(D-1)^2<1/2$.
+
+\subsection{Pairs}
+
+View a pair from its endpoint $x$, with variable $u=a(x)$, other weak angle $z$ and variable $v=a(z)$. In a bridge let $q$ be the middle angle. Use a dyadic $B$ comparable to $|a(q)|$, so $c\sqrt Q\le B\le C\beta Q$. Fix a connected shell interval on which $F,a$ are monotone and the integer in $F(q)=x+z$ modulo $2\pi$. There are $O(B^2/Q)$ such branches at size $B$ by \cref{eq:choices} since $1+B^2/k\le C B^2/Q$. On one branch
+\begin{equation}\label{eq:q}
+ |\Delta q|\le C(|\Delta u|+|\Delta v|)/(kB)
+\end{equation}
+by monotonicity within a shell, and the measure element is at most $Ck^{-2}B^{-1}\,du\,dv$. For adjacent pairs use $Ck^{-2}\,du\,dv$ directly.
+
+In \cref{eq:pair} replace each present exterior subtraction by $1/a$ at that exterior neighbour. This changes the block in operator norm by $O(Q^{-2})$ since the neighbour is strong. Denote by $p$ the exterior angle on the $x$ side, so $p=F(x)-q$ or $F(x)-z$. It varies by at most $C(|\Delta u|+|\Delta v|)/k$ on a branch, and similarly at the other end. Thus in the replacement matrix the correction to $\operatorname{diag}(u,v)$ has Lipschitz constant $O(Q^{-2}+B^{-3})$ for bridges and $O(Q^{-2})$ for adjacent pairs. This uses the reciprocal difference formula and \cref{eq:q}, and remains true for an absent subtraction, which stays zero. Along each line $v-u$ constant, the two ordered eigenvalues increase with difference quotients at least $1/2$ in $u$ by the variational principle. Thus for $h\ge c Q^{-2}$ the area in $(u,v)$ where $\sigma\le h$ is at most $C h$ times the length of the projection onto $v-u$, also on any restricted subset. Taking the full bounded projection and summing $B/Q$ over dyadic $B$ proves that the pair minimum tests cost $O(k^{-2}Q^{-2})$.
+
+\subsection{Using both coordinate systems}
+
+Now $x$ faces a good run leading to $y$, with first site $p$. It is strong. For fixed run data the difference estimate above gives
+\begin{equation}\label{eq:p}
+ |\Delta p|\le C (|\Delta u|+|\Delta w|)/(kQ) .
+\end{equation}
+If the group at $y$ is a singleton with $|P'|\le d$, then
+\begin{equation}\label{eq:sing}
+ |\Delta w|\le C(d+|\Delta u|/Q).
+\end{equation}
+Indeed the maximum principle on the run beyond $p$ bounds the differences there by the maximum of those at $p,y$. Thus the angle next to $y$ on the inside varies by at most $C|\Delta u|/(kQ)+3|\Delta w|/k$ for large $Q$, also for $m=1$. Its opposite neighbour varies by at most this plus $2D|\Delta w|/k$. Applying \cref{eq:clip} to the subtractions gives an error of at most $C|\Delta u|/Q+|\Delta w|/4$, proving \cref{eq:sing}.
+
+For counting, one fixed pair branch permits $O(1)$ choices at $p$ since $p$ lies in arcs of length $O(1/k)$, is strong, and $F$ has bounded variation there. Conversely fixed run data permit $O(1)$ pair labels at either paired end, even including the size $B$. Indeed the inward angle $F(x)-p$ ranges over arcs of length $O(1/k)$. In the bridge case $|a(q)|$ thus varies by $O(1)$, and $F(q)$ has bounded variation. In particular for $m=1$ one can count using the side with fewer pair branches. All arcs crossing the chosen origin can be split with bounded multiplicity.
+
+\begin{lemma}\label{lem:bridge}
+For fixed run and bridge data on the $x$ side, impose $\sigma\le h$ for this bridge. Split into boundedly many pieces as below and write $U,W$ for the diameters of $u,w$ in each piece, allowing further restrictions. Then
+\begin{equation}\label{eq:diam}
+ U\le C(h+1/B+\sqrt{W/Q}).
+\end{equation}
+If $c Q^{-2}\le h\le C/Q$, the area in $(u,v)$ on the piece is at most
+\begin{equation}\label{eq:bridge}
+ C h(1/B+B W/Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The block differs from $\operatorname{diag}(u,v)$ by $O(1/B)$, so $|u|\le C(h+1/B)$ or $|v|\le C(h+1/B)$. Split by these alternatives and the sign of $u$, using consistent lifts in $q=F(x)-p$ and $F(q)=x+z$.
+In the second alternative,
+$|\Delta q|\le C(U+h+1/B)/(kB)$ by \cref{eq:q}.
+On a fixed sign interval,
+$|\Delta F(x)|\ge c|u^2-\tilde u^2|/k\ge c|u-\tilde u|^2/k$
+for two variables $u,\tilde u$, by integrating $u\,dx/du$ with $|dx/du|\ge1/k$. Thus by \cref{eq:p}
+\[
+ U^2\le C\left((U+W)/Q+(U+h+1/B)/B\right).
+\]
+Absorb the terms linear in $U$ by the quadratic inequality to obtain \cref{eq:diam}. The first alternative gives it directly.
+
+For $h\le C/Q$, in the second alternative the diameter of $v-u$ is at most $C(1/B+\sqrt{W/Q})\le C'(1/B+B W/Q)$. In the first, $|u|\le C/B$, so $|\Delta F(x)|\le C/(kB^2)$, giving $|\Delta q|\le C/(kB^2)+C W/(kQ)$ by \cref{eq:p}. Now $z=F(q)-x$ gives $|\Delta v|\le C(1/B+B W/Q)$. Apply the line slicing estimate in the pair variables to obtain \cref{eq:bridge}.
+\end{proof}
+
+\begin{lemma}\label{lem:adj}
+For an adjacent pair on the $x$ side, fixed run data and fixed $w$, the $u$-slice where $\sigma\le h$, $h\ge c Q^{-2}$, has length $O(\sqrt h)$. With $w$ free, the projection onto $u$ has length $O(\sqrt{h+1/Q})$.
+\end{lemma}
+\begin{proof}
+Fix the weak arcs including that of $z=F(x)-p$, the presence of the far exterior site and consistent lifts. These choices cost bounded factors. At fixed $w$ mark one eligible point by a star. All sites beyond $p$ in the run vary by $O((kQ)^{-1})$ by \cref{eq:p} and the maximum principle. Taylor expansion of $F(p)$ thus gives
+\[
+ p=p_*+(x-x_*)/a(p_*)+O((kQ^2)^{-1}).
+\]
+Indeed the quadratic error before division by $a(p_*)$ is $O(k|p-p_*|^2)=O(1/(kQ^2))$ and the angle after $p$ varies by at most $C/(kQ)$. For $m=1$ the angle beyond $p$ is fixed. For free $w$ use $p=p_*+O((kQ)^{-1})$ instead.
+If $\xi$ is the critical angle for $x$ and $s=\sin\xi$ then
+\[
+ x=\xi+s(2-u)/k+O(k^{-3}),\qquad
+ F(x)=2\xi+sk+s(2-u^2/2)/k+O(k^{-3}).
+\]
+At the critical angle $\zeta$ for $z$ we have $v=2-k\sin\zeta\,(z-\zeta)+O(k^{-2})$. Hence at fixed $w$,
+\[
+ v=c_0+c_1 u+c_2 u^2+O(Q^{-2}),\qquad
+ |c_0|\le C,\quad c_1=O(Q^{-1}),\quad c_2=s\sin\zeta/2.
+\]
+Here $c_0$ is bounded by evaluation at the reference point. With free $w$ we get the same form with error $O(Q^{-1})$. The exterior reciprocal replacements can be frozen at the reference point to error $O(Q^{-2})$ since the strong angles change by $O(1/k)$. Thus small $\sigma$ implies
+\[
+ |(u-r)(c_0+c_1u+c_2u^2-r')-1|\le C(h+Q^{-2})
+\]
+for constants $r,r'=O(Q^{-1})$, with $Q^{-1}$ replacing $Q^{-2}$ for free $w$. Indeed a bounded matrix has absolute determinant bounded by its norm times its least singular value. For a small right side $e$, $|u|\ge c>0$ on this set. On each of the two resulting intervals the polynomial has second derivative $6c_2u+O(Q^{-1})$ bounded away from zero. Its sublevel length is $O(\sqrt e)$, since the set where the derivative has modulus below $\sqrt e$ has this length and on either remaining interval one uses the first derivative. Larger $e$ are immediate from boundedness of the domain.
+\end{proof}
+
+\section{Summation of product failures}
+
+We work after discarding minimum failures. In all estimates each branch can be restricted further to the tested strings.
+
+\subsection{A pair facing a singleton}
+
+Orient the pair on the left. Take $R=\prod_{i=2}^m(s_i-1)^{-1}$, empty product one, and $\tau=C_1 R/Q$ with $C_1$ fixed so $t\le T_m\le \tau$ since $p$ is strong. First count $|P'|\le \tau$ for the right singleton when $m\ge2$. This costs at most $C k^{-2}T_m \tau$ per run branch by slicing in $w$. We retain the actual first shell in $T_m$. Its sum of weights $(s_1-1)^{-1}$ including the labels is at most $C_*$ and $\tau$ contributes $C_1/Q$. If the last shell is at least $\eta\sqrt Q/2$, its squared weight sum is $O((\log Q)/Q)$. For a smaller last shell and $m\ge3$, the penultimate site, distinct from the first, is strong and gives the same upper bound. The unrestricted squared factors form a geometric sum, for total cost $O(f_k)$.
+
+For $m=2$ with smaller last shell $s$, $p=F(x_2)-y$ lies in boundedly many arcs of length $O(s^2/k)$ by expansion at a critical angle. Thus $F(p)$ and $a(p)$ vary by $O(s^2)=O(Q)$ on each arc. As $p$ is strong, this permits only boundedly many dyadic shells and $O(s^2)$ lift and interval choices. The second site has $O(1)$ choices. Since $T_m \tau\le C/(Q^2s^2)$, summing over $O(\log Q)$ shells suffices.
+
+For $m=1$ an adjacent pair gives only $O(1)$ branches so the event $|P'|\le \tau$ costs $O(k^{-2}Q^{-2})$. For a bridge at $m=1$, suppose $|P'|\le \tau$ and the product fails. Split by the left minimum into the bin $\sigma\le 1/Q$ and dyadic sizes up to $D+4$, denoting the upper scale by $d\ge 1/Q$. We have $|P'|\le C Q^{-2}/d$, including the first bin by the bound $|P'|\le \tau$. Then \cref{eq:sing} gives $W\le C/Q$, and \cref{eq:diam} gives $U\le C(d+1/B)$. For each $u$ the $w$-slice costs $O(Q^{-2}/d)$ by singleton monotonicity. The measure after counting the $O(B^2/Q)$ branches is bounded by
+\[
+ C k^{-2}Q^{-1}(B^2/Q)(d+1/B)Q^{-2}/d .
+\]
+Its sum is $O(f_k)$ since $\sum B^2=O(Q^2)$, $\sum B=O(Q)$ and $\sum 1/d=O(Q)$ over dyadic scales.
+
+It remains for all $m$ to treat $|P'|>\tau$. Use dyadic bins $d/2<|P'|\le d$ with $\tau\le d\le 2(D+4)$. A product failure implies
+\begin{equation}\label{eq:h}
+ \sigma\le h=2L^2 \tau^2/d\le C \tau.
+\end{equation}
+Only $h\ge A_0/Q^2$ is needed, so $\tau\ge c/Q^2$, $R\ge c/Q$. By \cref{eq:sing}, $W\le C(d+1/Q)$.
+
+For an adjacent pair the cost per branch by \cref{lem:adj} is at most
+\[
+ C k^{-2} \tau\sqrt h(d+1/Q)
+ \le C k^{-2}\tau^2\left(\sqrt d+1/(Q\sqrt d)\right).
+\]
+The expression in parentheses sums to $O(1)$ since $d\ge c/Q^2$. There are boundedly many first-site choices from the adjacent pair, and all remaining labels with squared weights sum geometrically. This costs $O(k^{-2}Q^{-2})$.
+
+For a bridge, \cref{eq:bridge} and the pair measure element, summed over the bridge branches and the first-site labels, give for fixed remaining data
+\begin{equation}\label{eq:sumB}
+ C k^{-2}Q^{-1} B \frac{\tau^2}{d}\left(\frac1B+\frac{B d}{Q}\right)
+ \le C k^{-2}Q^{-2}\left(\frac{R^2}{Q d}+(B/Q)^2 R^2\right).
+\end{equation}
+Here $B/Q^2\le C/B$ absorbs the extra $1/Q$ in the bound for $W$. Since $\sum_d1/d\le C/\tau$ and $\sum_B(B/Q)^2\le C$, summing over $B,d$ gives at most $C f_k R$.
+
+To sum $R$ with multiplicity, use $R\ge c/Q$. At most one shell from position two onward can exceed $Q^{3/5}$, since two such factors would give $R\le C Q^{-6/5}$. The single-site sum with weight $(s-1)^{-1}$ is bounded and, restricted to $s\le Q^{3/5}$, is at most $C_2(D^{-1}+Q^{3/5}/k)<1/2$ with absolute $C_2$. Hence the sum over all lengths and possible positions of one exceptional shell is bounded by a convergent geometric series with a linear factor. This proves the required cost.
+
+\subsection{Two pairs across one site}
+
+Here $T_m\le C/Q$. Write $h=C_3 Q^{-2}/d$, where $d\ge1/Q$ ranges over dyadic scales up to a fixed constant. Orient the smaller minimum on the left, so on a product failure we may take $\sigma\le h$, $\sigma'\le d$ by binning the larger minimum, using the first bin for both at most $1/Q$ and choosing $C_3$ large. Again discard empty bins with $h<A_0/Q^2$.
+
+If the left pair is adjacent, the projection onto $w$ has length $O(\sqrt d)$ by \cref{lem:adj} for a right adjacent pair or by \cref{eq:diam} with $U$ bounded for a right bridge of size at least $c\sqrt Q$. There are $O(1)$ choices in total for an adjacent side and the opposite labels. For each $w$ use the slice of \cref{lem:adj}. Thus the cost is at most $C k^{-2}Q^{-1}\sqrt{h d}=O(k^{-2}Q^{-2})$ per bin.
+
+If only the right pair is adjacent, there are still boundedly many labels. The left bridge has $\sigma\le C/Q$. With $W$ bounded, \cref{eq:bridge} gives cost at most $C k^{-2}Q^{-1} B^{-1}(1/B+B/Q)\le C k^{-2}Q^{-2}$ for all bins combined.
+
+For two bridges let $B,B'$ be their sizes and $b=\min(B,B')$. Applying \cref{eq:diam} at both ends gives
+\[
+ U+W\le C(d+1/b+\sqrt{(U+W)/Q})\le C'(d+1/b)
+\]
+where the last bound follows by absorbing the square root into the left side. When the larger minimum is at most $1/b$, combine all such events by using the diameter argument with both thresholds $1/b$. The cost at fixed $b$ is at most $C k^{-2}Q^{-1}b^{-2}(b^2/Q)$ by counting from the smaller bridge size, including all opposite labels. This sums to $O(f_k)$. Otherwise $d\ge1/b$ and $W\le C d$. Use \cref{eq:bridge} on the left and count from its size $B$, allowing all opposite labels. This gives \cref{eq:sumB} with $R=1$ up to constant factors and thus again $O(f_k)$ after summation.
+
+\subsection{Bounded values of the scale}
+
+For $Q$ below the fixed threshold, first exclude any string with adjacent weak sites. This costs $O(n/k^2)$ by the uniform consecutive law. Treat every remaining weak site as a singleton with minimum $k^{-3}$ and use \cref{eq:product} for all intervening runs. The Schur estimate, clipping and endpoint coordinates required no separation. The minimum costs $O(k^{-4})$ per position, and the product cost per branch is at most $C k^{-2} T_m^2$ since $T_m(1+|\log T_m|)$ is bounded. The unrestricted squared weights sum geometrically, giving the required $O(n f_k)$ total since $f_k$ is comparable to $k^{-2}$ in this range.
+
+\begin{proof}[Proof of \cref{thm:fixed}]
+All failure costs together are $O(f_k)$ per starting position. A union bound and the Schur complement estimate give \cref{eq:exp}.
+The mean of $\log|2+k\cos x|$ is $\log(k/2)$ for $k>2$. On the unit circle factor $z^2+(4/k)z+1$ into two factors with roots on the circle. Each log distance has zero mean, by the identity $\int_0^{\pi/2}\log\sin x\,dx=-(\pi/2)\log2$ obtained by adding the equal integral of $\log\cos x$ and applying the double angle formula.
+On excluded strings use $\|DT^n\|\ge1$ by determinant one and $\sum\log|a_i|\le n\log M$. This gives the stated mean bound. Markov's inequality on $\log M-n^{-1}\log\|DT^n\|\ge0$ proves the probability assertion.
+\end{proof}
+
+\section{One kick per cycle}
+
+\begin{proof}[Proof of \cref{thm:kick}]
+Start the cycle at $z=(x_0,x_{-1})$, put $x_1=F(x_0)-x_{-1}+\omega$ and continue by the deterministic recurrence. In this proof $J_m$ starts at $x_2$ and ends at $x_{m+1}$, with rows numbered from one. Write $d=n-1$ and take
+\[
+ \mathcal H=\{d\}\cup\{\lfloor(21/20)^i\rfloor: i\ge0\text{ an integer},\ (21/20)^i<d\}.
+\]
+There are $O(\log k)$ lengths, of sum $O(n)$ by the geometric series.
+
+\smallskip
+\noindent\emph{Control of the inverse.}
+Under area law for $(x_2,x_1)$ call a pair regular if \cref{eq:exp} holds for $m\in\mathcal H$,
+$|\det J_m|\ge k^{9m/10}$ for these lengths, $|a_i|\ge k^{9/10}$ at the first $\min(100,d)$ sites starting at $x_2$, and $|\sin x_1|\ge k^{-1/4}$. Its complement has area
+\begin{equation}\label{eq:bad}
+ p\le C(n f_k+k^{-1/20}).
+\end{equation}
+Indeed \cref{thm:fixed} summed over $\mathcal H$ costs $C n f_k$. The short angle restrictions cost $O(k^{-1/10}+k^{-1/4})$ by uniform marginals. The mean of $W(x)=\max(0,(19/20)\log k-\log|a(x)|)$ is $O(k^{-1/20})$ by the density bound and $\int_0^b\log(b/u)\,du=b$. For each sampled length the determinant lower bound follows if $\sum W(x_i)+R_m\le m(\log k)/20$ on its sites and \cref{eq:exp} holds. By Markov's inequality the total additional cost is $O(k^{-1/20}+k^{-1}\log k)$.
+
+On regular pairs $G=J_d^{-1}$ satisfies
+\begin{equation}\label{eq:row}
+ |G_{1j}|\le k^{-3j/4}\qquad(1\le j\le d).
+\end{equation}
+For $j>100$ choose $m\in\mathcal H$ with $0.9j\le m\le j-1$ by rounding down the largest power of $21/20$ at most $j-1$. Column $j$ solves the homogeneous recurrence through row $j-1$ with zero boundary at row zero. Hence $G_{m+1,j}=(\det J_m)G_{1j}$, giving $|G_{1j}|\le C k^{3-0.81j}\le k^{-3j/4}$.
+Set $l=\min(100,d)$. The first $l$ components of $G e_1$ are $J_l^{-1}(e_1+G_{l+1,1}e_l)$ with the last term omitted if $l=d$, where $e_i$ are coordinate vectors of the indicated dimensions. The inverse of $J_l$ has norm at most $2k^{-9/10}$. A Neumann expansion about its diagonal bounds the modulus of entry $(j,1)$ of the inverse by
+\[
+ k^{-9/10}(2k^{-9/10})^{j-1}/(1-2k^{-9/10}),
+\]
+since at least $j-1$ shifts are needed to reach row $j$. When $l<d$, $|G_{l+1,1}|\le k^{-3(l+1)/4}$ by symmetry and the preceding argument. These bounds give \cref{eq:row} for the remaining indices.
+
+\smallskip
+\noindent\emph{Variation with the kick.}
+Hold $x_0$ fixed. For two choices of $x_1$ giving regular pairs, let $r=G_{11}$ and use primes for the second choice. Since $x_2=F(x_1)-x_0$, the circle distance at $x_{j+1}$ is at most $M^j$ times that at $x_1$. The resolvent identity $G-G'=G(J_d'-J_d)G'$ gives
+\[
+ |r-r'|\le k\sum_{j\ge1} k^{-3j/2}M^j\operatorname{dist}(x_1,x'_1)
+ \le C k^{1/2}\operatorname{dist}(x_1,x'_1).
+\]
+On either arc with $|\sin x_1|\ge k^{-1/4}$, the differences of $a(x_1)-r$ on the regular set therefore have modulus at least $k^{3/4}/2$ times the corresponding arc distance.
+
+For a unit incoming vector $v$ let $(u,w)=A(x_0)v$. On regular pairs the first output coordinate of the derivative acting on $v$ equals
+\[
+ (\det J_d) H_v,\qquad H_v=(a(x_1)-r)u-w .
+\]
+Indeed the first row of $A(x_n)\cdots A(x_2)$ consists of $\det J_d$ and minus the determinant with first row and column deleted by the same recurrence. The deleted determinant divided by $\det J_d$ equals $r$ by the cofactor formula.
+If $|u|\le1/(8M^2)$ then $|w|\ge1/(2M)$ by the inverse bound for $A$, giving $|H_v|\ge1/(4M)$ since $|r|\le1$. Otherwise on each arc the regular points with $|H_v|<t$ have diameter at most $C M^2 t$ by the difference estimate. As $x_1$ is a translation of the uniform kick, conditionally on $z,v$,
+\[
+ \mathbb P_z(\text{regular},\ |H_v|<t)\le\min(1,C M^2 t/\epsilon).
+\]
+Integrating at $t=e^{-s}$ for $s\ge0$ bounds the conditional expectation of $\max(0,-\log|H_v|)$ on the regular event, with zero contribution elsewhere, by $\log(1/\epsilon)+2\log M+C$.
+
+Use the inverse norm bound on the irregular event. The conditional expected log gain on $v$ over a cycle is at least $h(z)-\log(1/\epsilon)-2\log M-C$, and the conditional expected log operator norm is at most $g(z)$, where
+\begin{align*}
+ h(z)&=\mathbb E_z\left[\mathbf1_{\rm reg}\log|\det J_d|-\mathbf1_{\rm irr}(n+1)\log M\right],\\
+ g(z)&=\log M+\mathbb E_z\log\|DT^n(x_1,x_0)\|.
+\end{align*}
+The first term inside the expectation defining $h$ is taken as zero off the regular event. Both functions are bounded for fixed parameters. By area preservation of every step, $\int g\,d\mu=\log M+L_n$, and \cref{eq:exp} and the angular mean computed above give
+\[
+ \int h\,d\mu\ge d\log(k/2)-Cd(\log k)/k-2p(n+1)\log M.
+\]
+Here the loss for omitting the sum of the diagonal logs on irregular pairs is at most $p d\log M$.
+
+\smallskip
+\noindent\emph{Cycle averages.}
+Let $Z_i$ be the successive cycle starts and $P$ their transition operator on real $L^2(\mu)$. This is a contraction by Jensen's inequality and stationarity. If $P f=f$, then under the stationary law $\mathbb E|f(Z_1)-f(Z_0)|^2=0$ by expanding the square. For almost every $x_0$, the function $f(T^n(x_1,x_0))$ of $x_1$ therefore equals $f(x_0,x_{-1})$ almost everywhere on the arc of radius $\epsilon$ centered at $F(x_0)-x_{-1}$ for almost every $x_{-1}$. Those centers have full measure and any two such arcs can be connected by a finite chain of positive-length overlaps using the dense set of centers. Hence $f(x_0,x_{-1})=\psi(x_0)$ almost everywhere, and $\psi(x_{n+1})=\psi(x_0)$ for almost every pair $(x_1,x_0)$ by stationarity and the uniform law of that pair. At fixed $x_0$, the map $x_1\mapsto x_{n+1}$ has degree $n+1$ since degrees start at $0,1$ and each new degree is twice the previous one minus its predecessor. The map is onto and Lipschitz, so the image of a full measure set has full measure. It follows that $\psi$ is constant almost everywhere.
+
+A function $f$ orthogonal to $(I-P)L^2$ satisfies $P^*f=f$, which implies $Pf=f$ by contraction and equality in Cauchy--Schwarz. Hence the differences $b-Pb$ with $b$ bounded are dense in mean-zero $L^2$. Their time averages vanish almost surely by telescoping and the bounded martingale differences $b(Z_{i+1})-Pb(Z_i)$. Indeed for uniformly bounded martingale differences orthogonality bounds the variance of a sum of $N$ terms by $O(N)$. Chebyshev's inequality and summability along $N=j^2$ give convergence of the averages to zero there, and boundedness fills the gaps.
+
+For a nonnegative stationary integrable sequence $W_i$ the probability that some initial average exceeds $t>0$ is at most $\mathbb E W_0/t$. For averages of length at most $m$, mark each index from $0$ to $N-1$ at which such an average starts. From the first mark take a witnessing interval, skip the marks covered and repeat. The disjoint intervals cover every mark, so $t$ times the number of marks is bounded by $\sum_{i=0}^{N+m-1}W_i$. Take expectations, let $N$ tend to infinity and then let $m$ tend to infinity. Apply this inequality to the absolute error in approximating a centered bounded observable by $b-Pb$. For each $t>0$ the probability that the limit superior of the absolute averages exceeds $t$ is at most the $L^1$ error divided by $t$, hence zero by density. This proves convergence of averages for $g,h$ from area law.
+
+From any fixed start the law of $Z_2$ is absolutely continuous. Indeed $x_1$ has a density and the nonconstant real analytic map $x_1\mapsto x_{n+1}$ has only finitely many derivative zeros by its degree and analyticity. Local inversion off these points gives absolute continuity of the image law. The next independent kick adds a coordinate with conditional density and $T^n$ preserves area. The Markov property thus gives the same almost sure averages from any start by omitting the first two cycles.
+
+Normalize the vector each cycle. The log gain on this vector and the log cycle operator norm, each centered by its conditional expectation given the past, give uniformly bounded martingale differences for fixed parameters. Sum the gains and use submultiplicativity for the upper bound. Each incomplete cycle changes either logarithm by at most $(n+1)\log M$ by the inverse bounds as well. Dividing the cycle estimates by $n+1$ and using \cref{eq:bad} yields \cref{eq:lower} and the upper estimate in \cref{thm:kick}. Since $k^2\le C/f_k$ and $1/f_k\le Ck^4$, the proposed cycle length is in range for large $k$. Finally take $c$ sufficiently small that $C n f_k\le1/8$ in \cref{eq:lower}, then $c'$ so small that $\log(1/\epsilon)/(n+1)\le(\log k)/8$. The remaining errors relative to $\log k$ tend to zero, proving the last assertion.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one obtain a positive Lyapunov exponent on a set of positive area for a fixed unperturbed map? The probability bound for a failed test grows linearly with the observation time and gives no control as time tends to infinity at fixed $k$.
+\item Can the logarithm in the exceptional area be removed? Even for two singleton groups the product sublevel set in pivot coordinates contributes a logarithm. A sharper criterion would have to account for expansion on part of this set.
+\item What is the time scale within distance $O(1/k)$ of $\pi\mathbb Z$? Below the fixed threshold on $Q$ the argument discards every string containing adjacent weak sites. The separation of successive pairs used in the Schur complement can fail.
+\item Can the random lower bound persist for smaller kicks at the same spacing? Integration in the kick variable costs $\log(1/\epsilon)$ in each cycle, comparable to the available expansion at the stated amplitude.
+\item Can one replace the uniform kicks by a distribution with finite support? The interval estimate for small output components and the passage from a fixed starting point to an absolutely continuous law both use a density.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak expansion-\allowbreak at-\allowbreak fixed-\allowbreak parameters-\allowbreak and-\allowbreak one-\allowbreak random-\allowbreak kick-\allowbreak for-\allowbreak the-\allowbreak standard-\allowbreak map}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Sinai's question on the metric entropy of the standard map was taken. Results known before this work are
+those of Chirikov and Shepelyansky~\cite{Chirikov,CS}, Duarte~\cite{Duarte}, Gorodetski~\cite{Gorodetski}, Blumenthal, Xue and Young~\cite{BXY}, Blumenthal, Xue and Yang~\cite{BXYang}, Berger and Carrasco~\cite{BC}, the author~\cite{D05} and the classical theory described by Teschl~\cite{Teschl}, as cited; the uniform expansion estimate with its one-kick consequence and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the product estimates at fixed parameters and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the one-kick argument, the bridge estimates and the dependence on distance from resonance,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BC]{BC} P.~Berger and P.~D.~Carrasco, \emph{Non-uniformly hyperbolic diffeomorphisms derived from the standard map}, Comm. Math. Phys. \textbf{329} (2014), 239--262. \url{https://doi.org/10.1007/s00220-014-1932-1}, arXiv:1211.3380.
+\bibitem[BXY]{BXY} A.~Blumenthal, J.~Xue and L.-S.~Young, \emph{Lyapunov exponents for random perturbations of some area-preserving maps including the standard map}, Ann. of Math. (2) \textbf{185} (2017), 285--310. \url{https://doi.org/10.4007/annals.2017.185.1.5}, arXiv:1701.07583.
+\bibitem[BXYa]{BXYang} A.~Blumenthal, J.~Xue and Y.~Yang, \emph{Lyapunov exponents for random perturbations of coupled standard maps}, Comm. Math. Phys. \textbf{389} (2022), 121--151. \url{https://doi.org/10.1007/s00220-021-04256-y}, arXiv:2004.10626.
+\bibitem[Chi]{Chirikov} B.~V.~Chirikov, \emph{A universal instability of many-dimensional oscillator systems}, Physics Reports \textbf{52} (1979), 263--379. \url{https://doi.org/10.1016/0370-1573(79)90023-1}
+\bibitem[CS]{CS} B.~Chirikov and D.~Shepelyansky, \emph{Chirikov standard map}, Scholarpedia \textbf{3} (2008), 3550. \url{https://doi.org/10.4249/scholarpedia.3550}
+\bibitem[Dua]{Duarte} P.~Duarte, \emph{Plenty of elliptic islands for the standard family of area preserving maps}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{11} (1994), 359--409. \url{https://doi.org/10.1016/S0294-1449(16)30180-9}.
+\bibitem[Gor]{Gorodetski} A.~Gorodetski, \emph{On stochastic sea of the standard map}, Comm. Math. Phys. \textbf{309} (2012), 155--192. \url{https://doi.org/10.1007/s00220-011-1365-z}, arXiv:1007.1474.
+\bibitem[S]{D05} Y.~Shmalo, \emph{Finite-time expansion and sparse random kicks for the standard map}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25157088}.
+\bibitem[Tes]{Teschl} G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear Lattices}, Mathematical Surveys and Monographs, vol.~72, American Mathematical Society, 2000. \url{https://doi.org/10.1090/surv/072}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
