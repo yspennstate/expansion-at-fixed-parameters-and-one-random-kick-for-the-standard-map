@@ -8,4 +8,4 @@ We estimate the derivative of the Chirikov standard map for each sufficiently la
 
 Paper: [expansion-at-fixed-parameters-and-one-random-kick-for-the-standard-map.pdf](expansion-at-fixed-parameters-and-one-random-kick-for-the-standard-map.pdf)
 
-DOI: [10.5281/zenodo.25157149](https://doi.org/10.5281/zenodo.25157149)
+DOI: [10.5281/zenodo.25157148](https://doi.org/10.5281/zenodo.25157148)
